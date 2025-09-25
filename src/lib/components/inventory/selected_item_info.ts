@@ -24,6 +24,7 @@ import '../common/ui/floatbar';
 import {ClientSend} from '../../bridge/client';
 import {FetchBluegem, FetchBluegemResponse} from '../../bridge/handlers/fetch_bluegem';
 import './list_item_modal';
+import './inspect_item_button';
 
 /**
  * Why do we bind to iteminfo0 AND iteminfo1?
@@ -140,6 +141,10 @@ export class SelectedItemInfo extends FloatElement {
 
         if (isSellableOnCSFloat(this.asset.description)) {
             containerChildren.push(html`${this.renderListOnCSFloat()} ${this.renderFloatMarketListing()}`);
+
+            if (isSkin(this.asset.description) && this.itemInfo) {
+                containerChildren.push(this.renderItemInspectionOption());
+            }
         }
 
         if (containerChildren.length === 0) {
@@ -196,6 +201,15 @@ export class SelectedItemInfo extends FloatElement {
                 </a>
             </div>
         `;
+    }
+
+    renderItemInspectionOption(): TemplateResult<1> {
+        // Don't show if not listed
+        if (!this.stallListing) {
+            return html``;
+        }
+
+        return html` <csfloat-inspect-item-button .item="${this.stallListing.item}"></csfloat-inspect-item-button> `;
     }
 
     renderListOnCSFloat(): TemplateResult<1> {

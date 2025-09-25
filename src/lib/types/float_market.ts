@@ -28,6 +28,8 @@ export interface Item {
         price?: number;
         volume?: number;
     };
+    serialized_inspect?: string;
+    gs_sig?: string;
 }
 
 export interface User {
